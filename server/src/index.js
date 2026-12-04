@@ -9,6 +9,7 @@ import { apiLimiter } from './middleware/rateLimiter.js';
 import authRoutes from './routes/auth.routes.js';
 import clientRoutes from './routes/client.routes.js';
 import reminderRoutes from './routes/reminder.routes.js';
+import tallyRoutes from './routes/tally.routes.js';
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use('/api', apiLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/clients', clientRoutes);
 app.use('/api/reminders', reminderRoutes);
+app.use('/api/tally', tallyRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

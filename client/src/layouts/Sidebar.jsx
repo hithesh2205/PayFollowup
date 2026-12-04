@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, CheckCircle, Settings, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, CheckCircle, BookOpenCheck, Settings, LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/paid', icon: CheckCircle, label: 'Paid' },
+  { to: '/tally', icon: BookOpenCheck, label: 'Tally' },
 ];
 
 export default function Sidebar() {

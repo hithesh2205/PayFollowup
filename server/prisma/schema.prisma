@@ -64,3 +64,95 @@ model Reminder {
   @@index([clientId])
   @@map("reminders")
 }
+
+// ───────────────────────── Tally (accounting) ─────────────────────────
+
+model Ledger {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
+  name           String
+  group          String
+  openingBalance Float    @default(0)
+  openingSide    String   @default("Dr")
+  email          String?
+  phone          String?
+  whatsappNumber String?
+  gstin          String?
+  address        String?
+  state          String?
+  systemKey      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+  @@map("ledgers")
+}
+
+model StockItem {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String   @db.ObjectId
+  name         String
+  unit         String   @default("Nos")
+  hsn          String?
+  gstRate      Float    @default(18)
+  salesRate    Float    @default(0)
+  purchaseRate Float    @default(0)
+  openingQty   Float    @default(0)
+  openingRate  Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@map("stock_items")
+}
+
+type VoucherItem {
+  stockItemId String? @db.ObjectId
+  name        String
+  hsn         String?
+  unit        String?
+  qty         Float
+  rate        Float
+  gstRate     Float
+  amount      Float
+  taxAmount   Float
+}
+
+type VoucherEntry {
+  ledgerId   String @db.ObjectId
+  ledgerName String
+  side       String
+  amount     Float
+}
+
+model Voucher {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String         @db.ObjectId
+  type             String
+  seq              Int
+  number           String
+  date             DateTime
+  partyLedgerId    String?        @db.ObjectId
+  partyName        String?
+  accountLedgerId  String?        @db.ObjectId
+  taxType          String         @default("INTRA")
+  items            VoucherItem[]
+  entries          VoucherEntry[]
+  subtotal         Float          @default(0)
+  cgst             Float          @default(0)
+  sgst             Float          @default(0)
+  igst             Float          @default(0)
+  taxTotal         Float          @default(0)
+  total            Float          @default(0)
+  narration        String?
+  dueDate          DateTime?
+  trackPayment     Boolean        @default(false)
+  clientId         String?        @db.ObjectId
+  againstVoucherId String?        @db.ObjectId
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([userId, type])
+  @@index([userId, date])
+  @@map("vouchers")
+}

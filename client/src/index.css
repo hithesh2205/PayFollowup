@@ -33,3 +33,22 @@
     min-height: 100vh;
   }
 }
+
+/* Tally invoice printing: only the printable copy is shown on paper. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body:has(.print-only) > #root {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
